@@ -1,54 +1,64 @@
-import { Flex, Grid, Text } from '@radix-ui/themes'
-import { GiWeightLiftingUp } from 'react-icons/gi'
+import { Logo } from './Logo'
+import { navigation } from './navigation'
 
-export default function AppFooter() {
-  const shadcnUrl = 'https://ui.shadcn.com/'
-  const githubUrl = 'https://github.com/vhdmdls4'
-  const githubSourceUrl =
-    'https://github.com/shadcn-ui/ui/blob/main/apps/www/components/site-footer.tsx'
+const staffedHours = [
+  { days: 'Monday to Friday', hours: '5:00 to 23:00' },
+  { days: 'Saturday', hours: '8:00 to 20:00' },
+  { days: 'Sunday', hours: '9:00 to 14:00' }
+]
 
+const linkStyles = 'underline underline-offset-4 hover:text-plate-yellow'
+
+export function AppFooter() {
   return (
-    <footer className="relative mx-auto max-w-7xl px-4 sm:static sm:px-6 lg:px-8">
-      <Grid columns={{ xs: '1', sm: '1' }} gap="5">
-        <Flex justify="center" gap="3" align="center">
-          <GiWeightLiftingUp size={35} />
-          <Text size="7" weight="medium">
-            Strong Fitness
-          </Text>
-        </Flex>
-        <div className="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
-          <p className="text-balance text-center text-sm leading-loose text-muted-foreground md:text-left">
-            Built by{' '}
-            <a
-              href={shadcnUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              shadcn
-            </a>{' '}
-            and used by{' '}
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              Victor Hugo Martins
-            </a>
-            . The source code is available on{' '}
-            <a
-              href={githubSourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              GitHub
-            </a>
-            .
+    <footer className="bg-rubber text-white">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1.4fr]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-sm text-white/75">
+            Strong Fitness is a fictional gym. Its plans, prices and classes are
+            sample content for a portfolio project.
           </p>
         </div>
-      </Grid>
+        <nav aria-label="Footer">
+          <ul className="space-y-2">
+            {navigation.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href} className="inline-block py-1 hover:underline">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <h2 className="font-bold">Staffed hours</h2>
+          <dl className="mt-3 space-y-2">
+            {staffedHours.map(({ days, hours }) => (
+              <div key={days} className="flex justify-between gap-4">
+                <dt className="text-white/75">{days}</dt>
+                <dd className="tabular-nums">{hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      <div className="border-t border-white/20">
+        <p className="container-page py-6 text-white/75">
+          Built by{' '}
+          <a href="https://github.com/vhdmdls4" className={linkStyles}>
+            Victor Hugo Martins
+          </a>
+          . Source code on{' '}
+          <a
+            href="https://github.com/vhdmdls4/gym-website"
+            className={linkStyles}
+          >
+            GitHub
+          </a>
+          .
+        </p>
+      </div>
     </footer>
   )
 }

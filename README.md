@@ -1,76 +1,62 @@
-![reactjs-vite-tailwindcss-boilerplate](https://user-images.githubusercontent.com/16243531/217138979-b854309c-4742-4275-a705-f9fec5158217.jpg)
+# Strong Fitness
 
-## What is inside?
+Landing page for a fictional gym, built with React and TypeScript.
 
-This project uses many tools like:
+**Live site:** https://vhdmdls4.github.io/gym-website/
 
-- [Vite](https://vitejs.dev)
-- [ReactJS](https://reactjs.org)
-- [TypeScript](https://www.typescriptlang.org)
-- [Vitest](https://vitest.dev)
-- [Testing Library](https://testing-library.com)
-- [Tailwindcss](https://tailwindcss.com)
-- [Eslint](https://eslint.org)
-- [Prettier](https://prettier.io)
+![Strong Fitness landing page](public/og-image.jpg)
 
-## Getting Started
+## Features
 
-### Install
+- **Class schedule** that opens on the current day and filters by program.
+- **Plate calculator**: choose a total weight and see which plates go on each side of the bar.
+- **Plans** with monthly or yearly billing and a full comparison table. The chosen plan is preselected in the form.
+- **Join form** with validation, loading, success and error states. There is no back end: nothing is sent or saved.
+- Responsive from small phones to wide screens, keyboard accessible, and respects reduced motion.
 
-Create the project.
+## Stack
 
-```bash
-git clone url.git
-```
+React 19, TypeScript, Vite, Tailwind CSS 4, Radix UI primitives, React Hook Form, Zod, Vitest and Testing Library.
 
-Access the project directory.
+## Getting started
 
-```bash
-cd projectName
-```
-
-Install dependencies.
+Requires Node.js 22.22.2 or later and pnpm.
 
 ```bash
 pnpm install
+pnpm dev
 ```
 
-Serve with hot reload at <http://localhost:5173>.
+| Command              | What it does                              |
+| -------------------- | ----------------------------------------- |
+| `pnpm dev`           | Development server                        |
+| `pnpm build`         | Type check and production build in `dist` |
+| `pnpm preview`       | Serve the production build                |
+| `pnpm test`          | Tests in watch mode                       |
+| `pnpm test:coverage` | Tests once, with coverage                 |
+| `pnpm lint`          | ESLint                                    |
+| `pnpm typecheck`     | TypeScript                                |
+| `pnpm format`        | Prettier                                  |
 
-```bash
-pnpm run dev
+## Structure
+
+```
+src/
+  components/   Shared UI (button, field, segmented control, plate)
+  domains/      One folder per page section, with its data, logic and tests
+  layout/       Header, mobile menu and footer
+  lib/          Utilities
 ```
 
-### Lint
+Two decisions worth knowing:
 
-```bash
-pnpm run lint
-```
+- **No router.** It is a single page with anchor links, which also avoids broken deep links on GitHub Pages.
+- **One place to add a back end.** `src/domains/JoinUs/submitMembership.ts` simulates the request; replacing its body connects a real service.
 
-### Typecheck
+## Deploy
 
-```bash
-pnpm run typecheck
-```
-
-### Build
-
-```bash
-pnpm run build
-```
-
-### Test
-
-```bash
-pnpm run test
-```
-
-View and interact with your tests via UI.
-
-```bash
-pnpm run test:ui
-```
+Every push to `main` is formatted, linted, type checked, tested and built. GitHub Pages is updated only if all of it passes.
 
 ## License
 
-This project is licensed under the MIT License.
+MIT

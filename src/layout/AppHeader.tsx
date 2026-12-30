@@ -1,40 +1,36 @@
-import { Button, Flex, Text } from '@radix-ui/themes'
-import TabsMenu from './components/TabsMenu'
-import { GiWeightLiftingUp } from 'react-icons/gi'
-import Sidebar from './components/Sidebar'
-import Show from '@/components/solidjs/Show'
-import { Link, useNavigate } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import { Logo } from './Logo'
+import { MobileMenu } from './MobileMenu'
+import { navigation } from './navigation'
 
-type Props = {}
-
-export default function AppHeader({}: Props) {
-  const navigate = useNavigate()
+export function AppHeader() {
   return (
-    <header className="relative mx-auto max-w-7xl px-4 sm:static sm:px-6 lg:px-8 pt-5">
-      <Flex justify="between">
-        <Flex justify={'center'} gap={'3'} align={'center'}>
-          {' '}
-          <GiWeightLiftingUp size={30} />
-          <Text size={'5'} weight={'medium'}>
-            Strong Fitness
-          </Text>
-        </Flex>
-        {/* <TabsMenu /> */}
-        {/* <div className="lg:hidden block">
-          <Sidebar />
-        </div> */}
-        <div className="block">
-          <Button
-            size="4"
-            variant="solid"
-            highContrast
-            color="gray"
-            onClick={() => navigate('/gym-website/join-us')}
-          >
-            Register
+    <header className="sticky top-0 z-40 bg-plate-blue text-white">
+      <div className="container-page flex h-18 items-center justify-between gap-4">
+        <a href="#top" aria-label="Strong Fitness, back to top">
+          <Logo />
+        </a>
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex gap-1">
+            {navigation.map(({ href, label }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="block rounded-full px-4 py-2.5 font-semibold hover:bg-white/15"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex items-center gap-2">
+          <Button asChild className="hidden sm:inline-flex">
+            <a href="#join">Join now</a>
           </Button>
+          <MobileMenu />
         </div>
-      </Flex>
+      </div>
     </header>
   )
 }
